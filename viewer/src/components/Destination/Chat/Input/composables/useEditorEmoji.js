@@ -141,7 +141,8 @@ export function useEditorEmoji(globalStore) {
       const baseUrl = getEmojiLottieUrl(emojiId, 0)
       if (baseUrl) urls.push(baseUrl)
       // 各变体
-      ;(nums || []).forEach(num => {
+      ;
+      (nums || []).forEach(num => {
         const url = getEmojiLottieUrl(emojiId, num)
         if (url) urls.push(url)
       })
@@ -156,7 +157,7 @@ export function useEditorEmoji(globalStore) {
    * @returns {Array}
    */
   function getEmojiGroupList(isPrivate) {
-    const category = {
+    const categoryBig = {
       '互动表情': [
         114, 358, 359,
         ...(isPrivate ? Array.from({ length: 6 }, (_, i) => `poke_${i + 1}`) : [])// 窗口抖动
@@ -170,13 +171,20 @@ export function useEditorEmoji(globalStore) {
       "开学季限时表情8.27-9.14": [481, 485, 488, 489, 490, 491, 492, 493],
       "中秋限时表情9.20-10.8": [500, 494, 495, 496, 497, 498, 499],
       "三角洲限时表情9.20-10.8": [506, 505, 504, 507],
-      "王者限时表情10.20-11.2": [512, 508, 509, 510, 524]
+      "王者限时表情10.20-11.2": [512, 508, 509, 510, 524],
+      "复联5限时表情12.11-12.25": [532, 528, 529, 530, 531]
+    }
+    const categorySmall = {
+      "元旦限时表情12.25-1.6": [544, 539, 542, 538, 541, 540, 543]
     }
     const usedId = []
     const specialList = []
-    Object.entries(category).forEach(([title, list]) => {
+    Object.entries(categoryBig).forEach(([title, list]) => {
       usedId.push(...list)
       specialList.push({ title, list, big: true })
+    })
+    Object.entries(categorySmall).forEach(([title, list]) => {
+      specialList.push({ title, list, big: false })
     })
     return [
       ...specialList,
